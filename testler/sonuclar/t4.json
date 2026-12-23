@@ -1,11 +1,17 @@
 {
- "zaman": "2026-12-23T19:35:43.589Z",
+ "zaman": "2026-12-23T19:52:50.983Z",
  "ortam": "Chrome 159.0.8154.113, Node v24.13.1",
  "adimlar": [
   {
    "ad": "Yeni proje oluşturma ve kalıcı kayıt",
    "beklenen": "Deneme projesi; 1 kurulu ilişki",
    "gerceklesen": "Deneme projesi; 1 kurulu ilişki",
+   "basarili": true
+  },
+  {
+   "ad": "Paylaşılan bağlantı AR-GE Pusulası projesini analiz edilmiş ve BİLGE modunda açar",
+   "beklenen": "AR-GE Pusulası: Bilimsel İzlenebilirlik Haritası; BİLGE modu; 1 eksik ilişki",
+   "gerceklesen": "AR-GE Pusulası: Bilimsel İzlenebilirlik Haritası; BİLGE modu; 1 eksik ilişki",
    "basarili": true
   },
   {

@@ -43,6 +43,11 @@ await adim('Yeni proje oluşturma ve kalıcı kayıt', 'Deneme projesi; 1 kurulu
   await s.waitForTimeout(400); await s.reload(); await git('harita'); const iliski = await bas('.harita-ozet span');
   await git('panel'); return `${await s.locator('h1').innerText()}; ${iliski}`;
 });
+await adim('Paylaşılan bağlantı AR-GE Pusulası projesini analiz edilmiş ve BİLGE modunda açar', 'AR-GE Pusulası: Bilimsel İzlenebilirlik Haritası; BİLGE modu; 1 eksik ilişki', async () => {
+  const b2 = await t.newContext(ortam), q = await b2.newPage(); q.on('pageerror', (e) => hatalar.push(e.message));
+  try { await q.goto(`${adres}?proje=pusula`); await q.waitForSelector('#ana h1'); const m = async (x, i = 0) => (await q.locator(x).nth(i).innerText()).replace(/\s+/g, ' ').trim(), ad = await m('#ana h1'), mod = await m('.yan-mod b'); await q.click('#yan nav a[href="#harita"]'); await q.waitForSelector('.harita-ozet'); return `${ad}; ${mod}; ${await m('.harita-ozet span', 1)}`; } finally { await b2.close(); }
+});
+await git('bilge'); await s.click('[data-is=motor][data-v=kural]'); await git('panel'); // sonraki adımlar kural modunu sınar
 await adim('Örnek projeyi tek tıkla yükleme', 'Karasal Veri Merkezleri İçin İklim Temelli Soğutma Simülasyonu', async () => { await s.click('.dizi [data-is=ornek]'); return s.locator('h1').innerText(); });
 await adim('Analizi başlatma', '7 modül; H3: doğrulama deneyi yok', async () => {
   await s.click('#cubuk [data-is=analiz]'); await s.waitForSelector('.moduller'); const n = await s.locator('.moduller button').count();

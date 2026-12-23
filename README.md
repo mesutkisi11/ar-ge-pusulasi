@@ -6,7 +6,7 @@ Araştırmacının hedeflerini, iddialarını, kaynaklarını, yöntemlerini, do
 
 ![Bilimsel İzlenebilirlik Haritası](belgeler/ekran-goruntuleri/04-izlenebilirlik-haritasi.png)
 
-**Canlı uygulama:** https://mesutkisi11.github.io/ar-ge-pusulasi/
+**Canlı uygulama:** https://mesutkisi11.github.io/ar-ge-pusulasi/ · [AR-GE Pusulası projesini doğrudan aç](https://mesutkisi11.github.io/ar-ge-pusulasi/?proje=pusula)
 
 ## Çalıştırma
 

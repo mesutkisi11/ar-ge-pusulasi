@@ -50,7 +50,7 @@ Uygulama ayrıca her hedeften çıktıya bir yol olup olmadığını hesaplar: h
 
 Her motor üç işlev sağlar: `durum()`, `hazirla(proje)`, `analiz(proje)`. Yeni bir model eklemek için aynı üç işlevi sağlayan bir nesne yazıp `MOTORLAR` listesine eklemek yeterlidir.
 
-Örnek projenin sonucu (`bilge/ornek-sonuc.json`) siteyle gelir; kullanıcı kendi dosyasını yükleyince onun yerini alır. BİLGE motoru yalnızca iki durumda açılır: köprü canlı sunucuda beklenen modeli görürse ya da Colab'da üretilmiş bir sonuç dosyası yüklenirse. Dosyada model adı, sürümü, çalıştığı ortam ve tarih yazar; başka modelin dosyası reddedilir. Benzerlik, dosyadaki vektörlerden tarayıcıda hesaplanır. Vektörü olmayan metin için değer gösterilmez, tahmin üretilmez.
+Örnek proje ile AR-GE Pusulası projesinin sonucu (`bilge/ornek-sonuc.json`) siteyle gelir; kullanıcı kendi dosyasını yükleyince onun yerini alır. BİLGE motoru yalnızca iki durumda açılır: köprü canlı sunucuda beklenen modeli görürse ya da Colab'da üretilmiş bir sonuç dosyası yüklenirse. Dosyada model adı, sürümü, çalıştığı ortam ve tarih yazar; başka modelin dosyası reddedilir. Benzerlik, dosyadaki vektörlerden tarayıcıda hesaplanır. Vektörü olmayan metin için değer gösterilmez, tahmin üretilmez.
 
 ## Kararlar
 

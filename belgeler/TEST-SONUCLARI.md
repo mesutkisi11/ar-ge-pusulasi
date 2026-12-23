@@ -7,14 +7,14 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. T5'in BİLGE
 | T1 Eksik alan tespiti | 5/5 doğru tespit | 5/5 başarılı |
 | T2 DOI biçim kontrolü | 5/5 doğru sınıflandırma | 5/5 başarılı |
 | T3 İzlenebilirlik haritası | 5/5 doğru ilişki ve eksik bağlantı tespiti | 5/5 başarılı |
-| T4 Kullanıcı iş akışı | Bütün adımlar | 32/32 başarılı |
+| T4 Kullanıcı iş akışı | Bütün adımlar | 33/33 başarılı |
 | T5 İddiaya doğru pasajı bulma, sözcük eşleşmesi | Karşılaştırma tabanı | 3/15 |
 | T5 İddiaya doğru pasajı bulma, BİLGE | Tabandan yüksek | 12/15 |
 | Crossref canlı sorgu | 3 gerçek DOI | 3/3 kayıt bulundu |
 
 ## T1: Eksik alan tespiti
 
-Çalıştırma: 23 Aralık 2026 22:35, Node v24.13.1. Girdilerin tamamı `testler/senaryolar.js` içinde.
+Çalıştırma: 23 Aralık 2026 22:52, Node v24.13.1. Girdilerin tamamı `testler/senaryolar.js` içinde.
 
 | Girdi | Beklenen | Gerçekleşen | Durum | Hata |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. T5'in BİLGE
 
 ## T2: DOI biçim kontrolü
 
-Çalıştırma: 23 Aralık 2026 22:35, Node v24.13.1. Girdilerin tamamı `testler/senaryolar.js` içinde.
+Çalıştırma: 23 Aralık 2026 22:52, Node v24.13.1. Girdilerin tamamı `testler/senaryolar.js` içinde.
 
 | Girdi | Beklenen | Gerçekleşen | Durum | Hata |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. T5'in BİLGE
 
 ## T3: İzlenebilirlik haritası
 
-Çalıştırma: 23 Aralık 2026 22:35, Node v24.13.1. Girdilerin tamamı `testler/senaryolar.js` içinde.
+Çalıştırma: 23 Aralık 2026 22:52, Node v24.13.1. Girdilerin tamamı `testler/senaryolar.js` içinde.
 
 | Girdi | Beklenen | Gerçekleşen | Durum | Hata |
 |---|---|---|---|---|
@@ -50,11 +50,12 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. T5'in BİLGE
 
 ## T4: Kullanıcı iş akışı
 
-Çalıştırma: 23 Aralık 2026 22:35, Chrome 159.0.8154.113, Node v24.13.1. Dış ağ kapalı.
+Çalıştırma: 23 Aralık 2026 22:52, Chrome 159.0.8154.113, Node v24.13.1. Dış ağ kapalı.
 
 | Adım | Beklenen | Gerçekleşen | Durum |
 |---|---|---|---|
 | Yeni proje oluşturma ve kalıcı kayıt | Deneme projesi; 1 kurulu ilişki | Deneme projesi; 1 kurulu ilişki | Başarılı |
+| Paylaşılan bağlantı AR-GE Pusulası projesini analiz edilmiş ve BİLGE modunda açar | AR-GE Pusulası: Bilimsel İzlenebilirlik Haritası; BİLGE modu; 1 eksik ilişki | AR-GE Pusulası: Bilimsel İzlenebilirlik Haritası; BİLGE modu; 1 eksik ilişki | Başarılı |
 | Örnek projeyi tek tıkla yükleme | Karasal Veri Merkezleri İçin İklim Temelli Soğutma Simülasyonu | Karasal Veri Merkezleri İçin İklim Temelli Soğutma Simülasyonu | Başarılı |
 | Analizi başlatma | 7 modül; H3: doğrulama deneyi yok | 7 modül; H3: doğrulama deneyi yok | Başarılı |
 | Haritada planlanan eksikler | 2 eksik ilişki | 2 eksik ilişki | Başarılı |
@@ -89,7 +90,7 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. T5'in BİLGE
 
 ## T5: BİLGE sonucu
 
-23 Aralık 2026 22:33. BILGEM-AI/Bilge-embedding-1B, sürüm 6bbb99d95649c27e6787f6fb1e54c2d059a3c41c. Tesla T4, torch.float32, torch 2.14.1+cu130.
+23 Aralık 2026 22:51. BILGEM-AI/Bilge-embedding-1B, sürüm 6bbb99d95649c27e6787f6fb1e54c2d059a3c41c. Tesla T4, torch.float32, torch 2.14.1+cu130.
 
 | Soru | Beklenen | Seçilen | Kosinüs | Durum |
 |---|---|---|---|---|

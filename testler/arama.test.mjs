@@ -1,11 +1,12 @@
 // Pasaj bölme, sözcük araması ve BİLGE vektör dosyası. Vektörler yapaydır; model başarımı ölçülmez.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { pasajla, sozcukPuanla } from '../src/cekirdek/arama.js';
 import * as V from '../src/motor/vektor.js';
 import { isMetinleri, eksikVektor } from '../src/motor/adaptor.js';
 import { ornekProje } from '../src/veri/ornek-proje.js';
+import { pusulaProjesi } from '../src/veri/pusula-projesi.js';
 import { T5, t5Hesapla } from './t5-veri.js';
 
 const yapay = (...ilk) => { const d = new Int16Array(V.BOYUT); ilk.forEach((x, i) => { d[i] = x; }); return Buffer.from(d.buffer).toString('base64'); };
@@ -39,4 +40,8 @@ test('Başka modelin veya bozuk dosyanın yüklenmesi reddedilir, eldeki sonuç 
 test('İş metinleri role göre ayrılır; metin değişince vektör eksik sayılır', () => {
   const p = ornekProje(), m = isMetinleri(p);
   assert.equal(m.sorgu.length, 7); assert.equal(m.belge.length, 3); assert.equal(eksikVektor(p).length, m.sorgu.length + m.belge.length + m.sts.length);
+});
+test('Siteyle gelen BİLGE sonucu iki hazır projenin bütün metinlerini kapsar', () => {
+  V.yukle(JSON.parse(readFileSync(new URL('../bilge/ornek-sonuc.json', import.meta.url))), { sakla: false });
+  assert.equal(eksikVektor(ornekProje()).length, 0); assert.equal(eksikVektor(pusulaProjesi()).length, 0);
 });

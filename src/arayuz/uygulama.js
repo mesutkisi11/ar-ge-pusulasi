@@ -11,6 +11,7 @@ import { MOTORLAR, isDosyasi } from '../motor/adaptor.js';
 import * as V from '../motor/vektor.js';
 import * as depo from '../veri/depo.js';
 import { ornekProje } from '../veri/ornek-proje.js';
+import { pusulaProjesi } from '../veri/pusula-projesi.js';
 import { calistir } from '../../testler/senaryolar.js';
 import { h, MARKA, simge } from './yardimci.js';
 import { duzeltPaneli } from './duzelt.js';
@@ -33,7 +34,7 @@ await V.ornekYukle();
 const kayit = depo.oku();
 const s = {
   projeler: kayit.projeler, aktif: kayit.aktif, ekran: 'panel', sekme: 'temel', modul: 'literatur', secili: null, seciliBag: null, sadeceEksik: false, genis: false,
-  motor: V.bilgi && kayit.motor === 'bilge' ? 'bilge' : 'kural', bilge: { hazir: false, kaynak: null, aciklama: 'BİLGE durumu kontrol ediliyor' }, bilgeHata: '',
+  motor: V.bilgi && kayit.motor !== 'kural' ? 'bilge' : 'kural', bilge: { hazir: false, kaynak: null, aciklama: 'BİLGE durumu kontrol ediliyor' }, bilgeHata: '',
   isler: [], is: null, isSira: 0, duzeltAcik: false, belge: null, belgeMetni: '', belgeHata: '', yayinHata: null, acikKanit: null, kalici: depo.kalici,
   gomulu: typeof window.claude?.use === 'function', test: null, t4: null, silOnay: null, crossrefCalisiyor: false, crossrefIleti: null, analizHata: '',
   get proje() { return this.projeler.find((p) => p.id === this.aktif) ?? null; },
@@ -141,6 +142,7 @@ async function indir(ad, veri, tur) {
 // ---- İşlemler ----
 function projeDegisti() { s.secili = null; s.seciliBag = null; s.is = null; s.duzeltAcik = false; s.belge = null; s.crossrefIleti = null; s.acikKanit = null; gecmisSifirla(); tazele(); kaydet(); }
 const ekle = (p) => { s.projeler.unshift(p); s.aktif = p.id; projeDegisti(); };
+const pusulaAc = () => { const v = s.projeler.find((p) => p.hazir === 'pusula'); if (v) { s.aktif = v.id; projeDegisti(); } else ekle(pusulaProjesi()); };
 const git = (e) => { if (location.hash === `#${e}`) { s.ekran = e; hepsi({ basa: true }); } else location.hash = e; };
 function yeniOge(tur, bagli = null, baslik = '') {
   const p = s.proje, o = M.ogeEkle(p, tur, { baslik, ...(tur === 'kaynak' ? { yazarlar: '', yil: '', doi: '', url: '' } : {}) });
@@ -163,6 +165,7 @@ const IS = {
   },
   'yeni-olustur'(v) { const p = M.bosProje($('#y-ad').value.trim()); p.program = $('#y-program').value; $('#yeni').close(); ekle(p); s.sekme = v === 'belge' ? 'belge' : 'temel'; git('proje'); hepsi({ basa: true }); },
   ornek() { ekle(ornekProje()); git('panel'); hepsi({ basa: true }); bildir('Örnek proje yüklendi.'); },
+  async pusula() { pusulaAc(); await analizYap(); git('panel'); hepsi({ basa: true }); bildir('AR-GE Pusulası projesi açıldı.'); },
   ac(v) { s.aktif = v; projeDegisti(); hepsi({ basa: true }); },
   'proje-sil'(v) { const i = s.projeler.findIndex((p) => p.id === v), p = s.projeler[i], aktif = s.aktif; s.projeler.splice(i, 1); if (s.aktif === v) s.aktif = s.projeler[0]?.id ?? null; projeDegisti(); hepsi(); bildir(`${p.ad || 'Adsız proje'} silindi.`, () => { s.projeler.splice(i, 0, p); s.aktif = aktif; projeDegisti(); hepsi(); }); },
   'hepsini-sil'() { if (s.silOnay !== 'hepsi') { s.silOnay = 'hepsi'; return ciz(); } s.projeler = []; s.aktif = null; s.silOnay = null; projeDegisti(); depo.sil(); hepsi(); bildir('Bütün projeler silindi.'); },
@@ -352,6 +355,8 @@ function yonlendir() { const e = location.hash.slice(1); s.ekran = EKRANLAR[e] ?
 addEventListener('hashchange', yonlendir);
 let boyutZ; addEventListener('resize', () => { clearTimeout(boyutZ); boyutZ = setTimeout(() => { if (s.ekran === 'harita') haritaCiz(); }, 120); });
 
+// Paylaşılan bağlantı: ?proje=pusula, AR-GE Pusulası'nın kendi projesini analiz edilmiş olarak açar.
+if (new URLSearchParams(location.search).get('proje') === 'pusula') { pusulaAc(); await analizYap(); }
 gecmisSifirla(); tazele(); yonlendir();
 bilgeYokla().then(() => { if (['panel', 'bilge'].includes(gecerliEkran())) ciz(); else yanCiz(); });
 document.fonts?.ready.then(() => { if (s.ekran === 'harita') haritaCiz(); else if (s.ekran === 'panel') ciz(); });
