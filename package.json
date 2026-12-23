@@ -1,0 +1,21 @@
+{
+  "name": "ar-ge-pusulasi",
+  "version": "0.1.0",
+  "description": "AR-GE Pusulası: araştırma projelerini Bilimsel İzlenebilirlik Haritası ile geliştirmeye yardımcı olan Türkçe web uygulaması",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/sunucu.mjs",
+    "test": "node --test testler/birim.test.mjs testler/sunucu.test.mjs testler/arama.test.mjs",
+    "test:e2e": "node testler/is-akisi.e2e.mjs",
+    "bilge:defter": "node bilge/defter-uret.mjs",
+    "test:tablo": "node testler/tablo-yaz.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.55.0"
+  }
+}

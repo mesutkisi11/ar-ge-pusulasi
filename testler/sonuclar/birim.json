@@ -1,0 +1,795 @@
+{
+ "zaman": "2026-12-23T19:00:20.672Z",
+ "ortam": "Node v24.13.1",
+ "sonuc": [
+  {
+   "kod": "T1",
+   "ad": "Eksik alan tespiti",
+   "hedef": "5/5 doğru tespit",
+   "vakalar": [
+    {
+     "ad": "Yalnızca adı girilmiş proje",
+     "girdi": {
+      "ad": "Yeni proje",
+      "program": "",
+      "alanlar": {},
+      "ogeler": [],
+      "baglar": [],
+      "butce": []
+     },
+     "beklenen": [
+      "amac",
+      "butce",
+      "ciktilar",
+      "hedefKitle",
+      "isPaketleri",
+      "kaynaklar",
+      "ozgunDeger",
+      "problem",
+      "program",
+      "yontem"
+     ],
+     "gerceklesen": [
+      "amac",
+      "butce",
+      "ciktilar",
+      "hedefKitle",
+      "isPaketleri",
+      "kaynaklar",
+      "ozgunDeger",
+      "problem",
+      "program",
+      "yontem"
+     ],
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "Bütün alanları dolu proje",
+     "girdi": {
+      "ad": "Tam proje",
+      "program": "genel",
+      "alanlar": {
+       "problem": "Bir problem tanımı.",
+       "amac": "Bir amaç.",
+       "hedefKitle": "Araştırmacılar",
+       "ozgunDeger": "Bir özgün değer.",
+       "yontem": "Bir yöntem."
+      },
+      "ogeler": [
+       {
+        "id": "k1",
+        "tur": "kaynak",
+        "baslik": "kaynak k1"
+       },
+       {
+        "id": "p1",
+        "tur": "paket",
+        "baslik": "paket p1"
+       },
+       {
+        "id": "c1",
+        "tur": "cikti",
+        "baslik": "cikti c1"
+       }
+      ],
+      "baglar": [],
+      "butce": [
+       {
+        "id": "b1",
+        "kalem": "Sensör",
+        "tutar": 1000
+       }
+      ]
+     },
+     "beklenen": [],
+     "gerceklesen": [],
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "Yöntem ve bütçe boş",
+     "girdi": {
+      "ad": "Tam proje",
+      "program": "genel",
+      "alanlar": {
+       "problem": "Bir problem tanımı.",
+       "amac": "Bir amaç.",
+       "hedefKitle": "Araştırmacılar",
+       "ozgunDeger": "Bir özgün değer.",
+       "yontem": ""
+      },
+      "ogeler": [
+       {
+        "id": "k1",
+        "tur": "kaynak",
+        "baslik": "kaynak k1"
+       },
+       {
+        "id": "p1",
+        "tur": "paket",
+        "baslik": "paket p1"
+       },
+       {
+        "id": "c1",
+        "tur": "cikti",
+        "baslik": "cikti c1"
+       }
+      ],
+      "baglar": [],
+      "butce": []
+     },
+     "beklenen": [
+      "butce",
+      "yontem"
+     ],
+     "gerceklesen": [
+      "butce",
+      "yontem"
+     ],
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "Boşluk ve yer tutucu metin girilmiş",
+     "girdi": {
+      "ad": "Tam proje",
+      "program": "genel",
+      "alanlar": {
+       "problem": "Bir problem tanımı.",
+       "amac": "   \n ",
+       "hedefKitle": "Doldurulacak",
+       "ozgunDeger": "Bir özgün değer.",
+       "yontem": "Bir yöntem."
+      },
+      "ogeler": [
+       {
+        "id": "k1",
+        "tur": "kaynak",
+        "baslik": "kaynak k1"
+       },
+       {
+        "id": "p1",
+        "tur": "paket",
+        "baslik": "paket p1"
+       },
+       {
+        "id": "c1",
+        "tur": "cikti",
+        "baslik": "cikti c1"
+       }
+      ],
+      "baglar": [],
+      "butce": [
+       {
+        "id": "b1",
+        "kalem": "Sensör",
+        "tutar": 1000
+       }
+      ]
+     },
+     "beklenen": [
+      "amac",
+      "hedefKitle"
+     ],
+     "gerceklesen": [
+      "amac",
+      "hedefKitle"
+     ],
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "Satır var ama başlığı boş",
+     "girdi": {
+      "ad": "Tam proje",
+      "program": "genel",
+      "alanlar": {
+       "problem": "Bir problem tanımı.",
+       "amac": "Bir amaç.",
+       "hedefKitle": "Araştırmacılar",
+       "ozgunDeger": "Bir özgün değer.",
+       "yontem": "Bir yöntem."
+      },
+      "ogeler": [
+       {
+        "id": "k1",
+        "tur": "kaynak",
+        "baslik": ""
+       },
+       {
+        "id": "p1",
+        "tur": "paket",
+        "baslik": " - "
+       },
+       {
+        "id": "c1",
+        "tur": "cikti",
+        "baslik": "cikti c1"
+       }
+      ],
+      "baglar": [],
+      "butce": [
+       {
+        "id": "b1",
+        "kalem": "Sensör",
+        "tutar": 1000
+       }
+      ]
+     },
+     "beklenen": [
+      "isPaketleri",
+      "kaynaklar"
+     ],
+     "gerceklesen": [
+      "isPaketleri",
+      "kaynaklar"
+     ],
+     "basarili": true,
+     "hata": ""
+    }
+   ]
+  },
+  {
+   "kod": "T2",
+   "ad": "DOI biçim kontrolü",
+   "hedef": "5/5 doğru sınıflandırma",
+   "vakalar": [
+    {
+     "ad": "Yalın DOI",
+     "girdi": "10.1126/science.aba3758",
+     "beklenen": "geçerli",
+     "gerceklesen": "geçerli",
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "doi.org bağlantısı olarak yazılmış DOI",
+     "girdi": "https://doi.org/10.1002/qj.3803",
+     "beklenen": "geçerli",
+     "gerceklesen": "geçerli",
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "Özel karakter içeren eski tip DOI",
+     "girdi": "doi:10.1175/1525-7541(2003)004<1147:TVGPCP>2.0.CO;2",
+     "beklenen": "geçerli",
+     "gerceklesen": "geçerli",
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "Son eki eksik",
+     "girdi": "10.1016/",
+     "beklenen": "geçersiz",
+     "gerceklesen": "geçersiz",
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "Ön eki 10 ile başlamıyor",
+     "girdi": "11.1126/science.aba3758",
+     "beklenen": "geçersiz",
+     "gerceklesen": "geçersiz",
+     "basarili": true,
+     "hata": ""
+    }
+   ]
+  },
+  {
+   "kod": "T3",
+   "ad": "İzlenebilirlik haritası",
+   "hedef": "5/5 doğru ilişki ve eksik bağlantı tespiti",
+   "vakalar": [
+    {
+     "ad": "Kaynaktan çıktıya tam zincir",
+     "girdi": {
+      "ad": "T3",
+      "program": "genel",
+      "alanlar": {},
+      "ogeler": [
+       {
+        "id": "k1",
+        "tur": "kaynak",
+        "baslik": "kaynak k1"
+       },
+       {
+        "id": "s1",
+        "tur": "iddia",
+        "baslik": "iddia s1",
+        "altTur": "iddia"
+       },
+       {
+        "id": "h1",
+        "tur": "hedef",
+        "baslik": "hedef h1"
+       },
+       {
+        "id": "y1",
+        "tur": "yontem",
+        "baslik": "yontem y1"
+       },
+       {
+        "id": "d1",
+        "tur": "deney",
+        "baslik": "deney d1"
+       },
+       {
+        "id": "p1",
+        "tur": "paket",
+        "baslik": "paket p1"
+       },
+       {
+        "id": "c1",
+        "tur": "cikti",
+        "baslik": "cikti c1"
+       }
+      ],
+      "baglar": [
+       [
+        "k1",
+        "s1"
+       ],
+       [
+        "s1",
+        "h1"
+       ],
+       [
+        "h1",
+        "y1"
+       ],
+       [
+        "h1",
+        "d1"
+       ],
+       [
+        "y1",
+        "p1"
+       ],
+       [
+        "d1",
+        "p1"
+       ],
+       [
+        "p1",
+        "c1"
+       ]
+      ],
+      "butce": []
+     },
+     "beklenen": {
+      "iliski": 7,
+      "eksik": [],
+      "ciktiyaUlasan": [
+       "h1"
+      ]
+     },
+     "gerceklesen": {
+      "iliski": 7,
+      "eksik": [],
+      "ciktiyaUlasan": [
+       "h1"
+      ]
+     },
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "Hedefin doğrulama deneyi yok",
+     "girdi": {
+      "ad": "T3",
+      "program": "genel",
+      "alanlar": {},
+      "ogeler": [
+       {
+        "id": "k1",
+        "tur": "kaynak",
+        "baslik": "kaynak k1"
+       },
+       {
+        "id": "s1",
+        "tur": "iddia",
+        "baslik": "iddia s1",
+        "altTur": "iddia"
+       },
+       {
+        "id": "h1",
+        "tur": "hedef",
+        "baslik": "hedef h1"
+       },
+       {
+        "id": "y1",
+        "tur": "yontem",
+        "baslik": "yontem y1"
+       },
+       {
+        "id": "p1",
+        "tur": "paket",
+        "baslik": "paket p1"
+       },
+       {
+        "id": "c1",
+        "tur": "cikti",
+        "baslik": "cikti c1"
+       },
+       {
+        "id": "h2",
+        "tur": "hedef",
+        "baslik": "hedef h2"
+       },
+       {
+        "id": "d1",
+        "tur": "deney",
+        "baslik": "deney d1"
+       }
+      ],
+      "baglar": [
+       [
+        "k1",
+        "s1"
+       ],
+       [
+        "s1",
+        "h1"
+       ],
+       [
+        "h1",
+        "y1"
+       ],
+       [
+        "y1",
+        "p1"
+       ],
+       [
+        "d1",
+        "p1"
+       ],
+       [
+        "p1",
+        "c1"
+       ],
+       [
+        "s1",
+        "h2"
+       ],
+       [
+        "h2",
+        "y1"
+       ],
+       [
+        "h2",
+        "d1"
+       ]
+      ],
+      "butce": []
+     },
+     "beklenen": {
+      "iliski": 9,
+      "eksik": [
+       "H-DENEY:h1"
+      ],
+      "ciktiyaUlasan": [
+       "h1",
+       "h2"
+      ]
+     },
+     "gerceklesen": {
+      "iliski": 9,
+      "eksik": [
+       "H-DENEY:h1"
+      ],
+      "ciktiyaUlasan": [
+       "h1",
+       "h2"
+      ]
+     },
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "Hedefin yöntemi yok, yöntem boşta",
+     "girdi": {
+      "ad": "T3",
+      "program": "genel",
+      "alanlar": {},
+      "ogeler": [
+       {
+        "id": "k1",
+        "tur": "kaynak",
+        "baslik": "kaynak k1"
+       },
+       {
+        "id": "s1",
+        "tur": "iddia",
+        "baslik": "iddia s1",
+        "altTur": "iddia"
+       },
+       {
+        "id": "h1",
+        "tur": "hedef",
+        "baslik": "hedef h1"
+       },
+       {
+        "id": "y1",
+        "tur": "yontem",
+        "baslik": "yontem y1"
+       },
+       {
+        "id": "d1",
+        "tur": "deney",
+        "baslik": "deney d1"
+       },
+       {
+        "id": "p1",
+        "tur": "paket",
+        "baslik": "paket p1"
+       },
+       {
+        "id": "c1",
+        "tur": "cikti",
+        "baslik": "cikti c1"
+       }
+      ],
+      "baglar": [
+       [
+        "k1",
+        "s1"
+       ],
+       [
+        "s1",
+        "h1"
+       ],
+       [
+        "h1",
+        "d1"
+       ],
+       [
+        "y1",
+        "p1"
+       ],
+       [
+        "d1",
+        "p1"
+       ],
+       [
+        "p1",
+        "c1"
+       ]
+      ],
+      "butce": []
+     },
+     "beklenen": {
+      "iliski": 6,
+      "eksik": [
+       "H-YONTEM:h1",
+       "Y-HEDEF:y1"
+      ],
+      "ciktiyaUlasan": [
+       "h1"
+      ]
+     },
+     "gerceklesen": {
+      "iliski": 6,
+      "eksik": [
+       "H-YONTEM:h1",
+       "Y-HEDEF:y1"
+      ],
+      "ciktiyaUlasan": [
+       "h1"
+      ]
+     },
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "İş paketi çıktıya bağlanmamış",
+     "girdi": {
+      "ad": "T3",
+      "program": "genel",
+      "alanlar": {},
+      "ogeler": [
+       {
+        "id": "k1",
+        "tur": "kaynak",
+        "baslik": "kaynak k1"
+       },
+       {
+        "id": "s1",
+        "tur": "iddia",
+        "baslik": "iddia s1",
+        "altTur": "iddia"
+       },
+       {
+        "id": "h1",
+        "tur": "hedef",
+        "baslik": "hedef h1"
+       },
+       {
+        "id": "y1",
+        "tur": "yontem",
+        "baslik": "yontem y1"
+       },
+       {
+        "id": "d1",
+        "tur": "deney",
+        "baslik": "deney d1"
+       },
+       {
+        "id": "p1",
+        "tur": "paket",
+        "baslik": "paket p1"
+       },
+       {
+        "id": "c1",
+        "tur": "cikti",
+        "baslik": "cikti c1"
+       }
+      ],
+      "baglar": [
+       [
+        "k1",
+        "s1"
+       ],
+       [
+        "s1",
+        "h1"
+       ],
+       [
+        "h1",
+        "y1"
+       ],
+       [
+        "h1",
+        "d1"
+       ],
+       [
+        "y1",
+        "p1"
+       ],
+       [
+        "d1",
+        "p1"
+       ]
+      ],
+      "butce": []
+     },
+     "beklenen": {
+      "iliski": 6,
+      "eksik": [
+       "C-PAKET:c1",
+       "P-CIKTI:p1"
+      ],
+      "ciktiyaUlasan": []
+     },
+     "gerceklesen": {
+      "iliski": 6,
+      "eksik": [
+       "C-PAKET:c1",
+       "P-CIKTI:p1"
+      ],
+      "ciktiyaUlasan": []
+     },
+     "basarili": true,
+     "hata": ""
+    },
+    {
+     "ad": "İki hedef: biri tam, biri yalnız; bir iddia kaynaksız",
+     "girdi": {
+      "ad": "T3",
+      "program": "genel",
+      "alanlar": {},
+      "ogeler": [
+       {
+        "id": "k1",
+        "tur": "kaynak",
+        "baslik": "kaynak k1"
+       },
+       {
+        "id": "s1",
+        "tur": "iddia",
+        "baslik": "iddia s1",
+        "altTur": "iddia"
+       },
+       {
+        "id": "h1",
+        "tur": "hedef",
+        "baslik": "hedef h1"
+       },
+       {
+        "id": "y1",
+        "tur": "yontem",
+        "baslik": "yontem y1"
+       },
+       {
+        "id": "d1",
+        "tur": "deney",
+        "baslik": "deney d1"
+       },
+       {
+        "id": "p1",
+        "tur": "paket",
+        "baslik": "paket p1"
+       },
+       {
+        "id": "c1",
+        "tur": "cikti",
+        "baslik": "cikti c1"
+       },
+       {
+        "id": "h2",
+        "tur": "hedef",
+        "baslik": "hedef h2"
+       },
+       {
+        "id": "s2",
+        "tur": "iddia",
+        "baslik": "iddia s2",
+        "altTur": "iddia"
+       }
+      ],
+      "baglar": [
+       [
+        "k1",
+        "s1"
+       ],
+       [
+        "s1",
+        "h1"
+       ],
+       [
+        "h1",
+        "y1"
+       ],
+       [
+        "h1",
+        "d1"
+       ],
+       [
+        "y1",
+        "p1"
+       ],
+       [
+        "d1",
+        "p1"
+       ],
+       [
+        "p1",
+        "c1"
+       ],
+       [
+        "s2",
+        "h2"
+       ]
+      ],
+      "butce": []
+     },
+     "beklenen": {
+      "iliski": 8,
+      "eksik": [
+       "H-DENEY:h2",
+       "H-YONTEM:h2",
+       "I-KAYNAK:s2"
+      ],
+      "ciktiyaUlasan": [
+       "h1"
+      ]
+     },
+     "gerceklesen": {
+      "iliski": 8,
+      "eksik": [
+       "H-DENEY:h2",
+       "H-YONTEM:h2",
+       "I-KAYNAK:s2"
+      ],
+      "ciktiyaUlasan": [
+       "h1"
+      ]
+     },
+     "basarili": true,
+     "hata": ""
+    }
+   ]
+  }
+ ]
+}

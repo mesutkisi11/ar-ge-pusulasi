@@ -1,0 +1,158 @@
+{
+ "zaman": "2026-12-23T19:00:20.672Z",
+ "yontem": "Sözcük eşleşmesi (BM25)",
+ "sonuc": [
+  {
+   "soru": "Serbest soğutma soğuk iklimlerde mekanik soğutma ihtiyacını azaltır",
+   "beklenen": [
+    "t1"
+   ],
+   "secilen": null,
+   "puan": 0,
+   "basarili": false,
+   "dil": "tr"
+  },
+  {
+   "soru": "Bilişim yükü arttıkça soğutma ihtiyacı da artar",
+   "beklenen": [
+    "t2"
+   ],
+   "secilen": "t3",
+   "puan": 2.2049610068837806,
+   "basarili": false,
+   "dil": "tr"
+  },
+  {
+   "soru": "Enerji kullanım etkinliği (PUE) verimliliği gösteren bir ölçüttür",
+   "beklenen": [
+    "t3"
+   ],
+   "secilen": "t3",
+   "puan": 2.2049610068837806,
+   "basarili": true,
+   "dil": "tr"
+  },
+  {
+   "soru": "Eksik iklim verileri simülasyondan önce giderilmelidir",
+   "beklenen": [
+    "t4"
+   ],
+   "secilen": null,
+   "puan": 0,
+   "basarili": false,
+   "dil": "tr"
+  },
+  {
+   "soru": "Sayısal model ağdan bağımsız sonuç vermelidir",
+   "beklenen": [
+    "t5"
+   ],
+   "secilen": "t5",
+   "puan": 2.278116508463852,
+   "basarili": true,
+   "dil": "tr"
+  },
+  {
+   "soru": "İnsanlarla yapılan araştırmada aydınlatılmış onam alınmalıdır",
+   "beklenen": [
+    "t6"
+   ],
+   "secilen": null,
+   "puan": 0,
+   "basarili": false,
+   "dil": "tr"
+  },
+  {
+   "soru": "Suyla soğutma yüksek güç yoğunluğunda havadan üstündür",
+   "beklenen": [
+    "t7"
+   ],
+   "secilen": "t8",
+   "puan": 2.5299279675052984,
+   "basarili": false,
+   "dil": "tr"
+  },
+  {
+   "soru": "Veri merkezinde nem belirli bir aralıkta tutulmalıdır",
+   "beklenen": [
+    "t8"
+   ],
+   "secilen": "t8",
+   "puan": 2.5299279675052984,
+   "basarili": true,
+   "dil": "tr"
+  },
+  {
+   "soru": "Simülasyon gerçek ölçümlerle doğrulanmalıdır",
+   "beklenen": [
+    "t9"
+   ],
+   "secilen": "t4",
+   "puan": 2.278116508463852,
+   "basarili": false,
+   "dil": "tr"
+  },
+  {
+   "soru": "Veri merkezinin atık ısısı yeniden kullanılabilir",
+   "beklenen": [
+    "t10",
+    "e1"
+   ],
+   "secilen": "t3",
+   "puan": 2.2049610068837806,
+   "basarili": false,
+   "dil": "tr"
+  },
+  {
+   "soru": "Atık ısı bölgesel ısıtma şebekesine verilebilir",
+   "beklenen": [
+    "e1",
+    "t10"
+   ],
+   "secilen": "t7",
+   "puan": 2.2049610068837806,
+   "basarili": false,
+   "dil": "en"
+  },
+  {
+   "soru": "Sunucu giriş sıcaklığını yükseltmek soğutma grubunun çalışma süresini kısaltır",
+   "beklenen": [
+    "e2"
+   ],
+   "secilen": "t6",
+   "puan": 2.731189178827169,
+   "basarili": false,
+   "dil": "en"
+  },
+  {
+   "soru": "Yeniden analiz verisi saatlik hava sıcaklığı sağlar",
+   "beklenen": [
+    "e3"
+   ],
+   "secilen": "t10",
+   "puan": 5.462378357654338,
+   "basarili": false,
+   "dil": "en"
+  },
+  {
+   "soru": "Duyarlılık analizinde her seferinde tek değişken değiştirilir",
+   "beklenen": [
+    "e4"
+   ],
+   "secilen": "t5",
+   "puan": 2.278116508463852,
+   "basarili": false,
+   "dil": "en"
+  },
+  {
+   "soru": "Kod ve verinin açık olması çalışmanın yinelenmesini sağlar",
+   "beklenen": [
+    "e5"
+   ],
+   "secilen": "t6",
+   "puan": 2.731189178827169,
+   "basarili": false,
+   "dil": "en"
+  }
+ ]
+}

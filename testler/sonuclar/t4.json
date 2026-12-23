@@ -1,0 +1,192 @@
+{
+ "zaman": "2026-12-23T18:46:08.288Z",
+ "ortam": "Chrome 159.0.8154.112, Node v22.24.0",
+ "adimlar": [
+  {
+   "ad": "Yeni proje oluşturma ve kalıcı kayıt",
+   "beklenen": "Deneme projesi; 1 kurulu ilişki",
+   "gerceklesen": "Deneme projesi; 1 kurulu ilişki",
+   "basarili": true
+  },
+  {
+   "ad": "Örnek projeyi tek tıkla yükleme",
+   "beklenen": "Karasal Veri Merkezleri İçin İklim Temelli Soğutma Simülasyonu",
+   "gerceklesen": "Karasal Veri Merkezleri İçin İklim Temelli Soğutma Simülasyonu",
+   "basarili": true
+  },
+  {
+   "ad": "Analizi başlatma",
+   "beklenen": "7 modül; H3: doğrulama deneyi yok",
+   "gerceklesen": "7 modül; H3: doğrulama deneyi yok",
+   "basarili": true
+  },
+  {
+   "ad": "Haritada planlanan eksikler",
+   "beklenen": "2 eksik ilişki",
+   "gerceklesen": "2 eksik ilişki",
+   "basarili": true
+  },
+  {
+   "ad": "Düğüme tıklayınca ayrıntı",
+   "beklenen": "H3 Hedef; Eksik ilişki",
+   "gerceklesen": "H3 Hedef; Eksik ilişki",
+   "basarili": true
+  },
+  {
+   "ad": "Sırayla düzelt: ilk iş giderilir, analiz kendiliğinden güncellenir",
+   "beklenen": "Giderildi; 4 eksik; sıradaki S3: kaynak yok",
+   "gerceklesen": "Giderildi; 4 eksik; sıradaki S3: kaynak yok",
+   "basarili": true
+  },
+  {
+   "ad": "Sırayla düzelt: metin alanı yazılırken durum güncellenir",
+   "beklenen": "P3: B planını yazın; Giderildi",
+   "gerceklesen": "P3: B planını yazın; Giderildi",
+   "basarili": true
+  },
+  {
+   "ad": "Haritada sürükleyerek bağlama",
+   "beklenen": "0 eksik ilişki",
+   "gerceklesen": "0 eksik ilişki",
+   "basarili": true
+  },
+  {
+   "ad": "Uygun olmayan bağlantı reddedilir",
+   "beklenen": "Bağlanmadı; ilişki sayısı aynı",
+   "gerceklesen": "Bağlanmadı; ilişki sayısı aynı",
+   "basarili": true
+  },
+  {
+   "ad": "Geri al ve yinele",
+   "beklenen": "1 eksik ilişki; 0 eksik ilişki",
+   "gerceklesen": "1 eksik ilişki; 0 eksik ilişki",
+   "basarili": true
+  },
+  {
+   "ad": "Çizgiyi seçip bağlantıyı kaldırma",
+   "beklenen": "1 eksik ilişki",
+   "gerceklesen": "1 eksik ilişki",
+   "basarili": true
+  },
+  {
+   "ad": "Silinen öğeyi geri alma",
+   "beklenen": "H1 yok; H1 geri geldi",
+   "gerceklesen": "H1 yok; H1 geri geldi",
+   "basarili": true
+  },
+  {
+   "ad": "Klavyeyle düğüm seçme",
+   "beklenen": "H1 Hedef",
+   "gerceklesen": "H1 Hedef",
+   "basarili": true
+  },
+  {
+   "ad": "Bozuk DOI işaretlenir",
+   "beklenen": "Biçim geçersiz",
+   "gerceklesen": "Biçim geçersiz",
+   "basarili": true
+  },
+  {
+   "ad": "Crossref’e ulaşılamadığında açık bildirim",
+   "beklenen": "Crossref’e bağlanılamadı; doğrulanmış kayıt: 0",
+   "gerceklesen": "Crossref’e bağlanılamadı; doğrulanmış kayıt: 0",
+   "basarili": true
+  },
+  {
+   "ad": "Crossref yanıtının işlenmesi (kaydedilmiş gerçek yanıtla, canlı değil)",
+   "beklenen": "Crossref’te kayıtlı",
+   "gerceklesen": "Crossref’te kayıtlı",
+   "basarili": true
+  },
+  {
+   "ad": "Yayın metninde sözcük eşleşmesiyle kanıt bulma ve işaretleme",
+   "beklenen": "Sözcük eşleşmesi; doğru bölüm; 1 bölüm işaretli",
+   "gerceklesen": "Sözcük eşleşmesi; doğru bölüm; 1 bölüm işaretli",
+   "basarili": true
+  },
+  {
+   "ad": "BİLGE sonucu yokken mod seçilemez, model başarımı yazılmaz",
+   "beklenen": "Kapalı; Çalıştırılmadı",
+   "gerceklesen": "Kapalı; Çalıştırılmadı",
+   "basarili": true
+  },
+  {
+   "ad": "Colab defteri ve iş dosyası indirilir",
+   "beklenen": "AR-GE-Pusulasi-BILGE.ipynb; bilge-is.json",
+   "gerceklesen": "AR-GE-Pusulasi-BILGE.ipynb; bilge-is.json",
+   "basarili": true
+  },
+  {
+   "ad": "Başka modelin sonuç dosyası reddedilir",
+   "beklenen": "Reddedildi; Kapalı",
+   "gerceklesen": "Reddedildi; Kapalı",
+   "basarili": true
+  },
+  {
+   "ad": "Sonuç dosyası yüklenince BİLGE modu açılır (yapay vektörlerle, model değil)",
+   "beklenen": "BİLGE modu; BİLGE Embedding ile anlamca sıralandı.; doğru bölüm",
+   "gerceklesen": "BİLGE modu; BİLGE Embedding ile anlamca sıralandı.; doğru bölüm",
+   "basarili": true
+  },
+  {
+   "ad": "Raporu görüntüleme",
+   "beklenen": "Bütün bölümler var; motor: kural tabanlı",
+   "gerceklesen": "Bütün bölümler var; motor: kural tabanlı",
+   "basarili": true
+  },
+  {
+   "ad": "Raporu PDF’e yazdırma",
+   "beklenen": "PDF oluştu",
+   "gerceklesen": "PDF oluştu",
+   "basarili": true
+  },
+  {
+   "ad": "Raporu HTML olarak indirme",
+   "beklenen": "karasal-veri-merkezleri-icin-iklim-temelli-sogutma-simulasyonu.html",
+   "gerceklesen": "karasal-veri-merkezleri-icin-iklim-temelli-sogutma-simulasyonu.html",
+   "basarili": true
+  },
+  {
+   "ad": "TXT dosyasından aktarma",
+   "beklenen": "Belge denemesi; Iğdır ve Şırnak için güneş ölçümü eksik.",
+   "gerceklesen": "Belge denemesi; Iğdır ve Şırnak için güneş ölçümü eksik.",
+   "basarili": true
+  },
+  {
+   "ad": "PDF dosyasından aktarma (Türkçe karakterler)",
+   "beklenen": "Belge denemesi; Iğdır ve Şırnak için güneş ölçümü eksik.",
+   "gerceklesen": "Belge denemesi; Iğdır ve Şırnak için güneş ölçümü eksik.",
+   "basarili": true
+  },
+  {
+   "ad": "T1–T3 testleri tarayıcıda",
+   "beklenen": "15 başarılı, 0 başarısız",
+   "gerceklesen": "15 başarılı, 0 başarısız",
+   "basarili": true
+  },
+  {
+   "ad": "Zararlı metin çalıştırılmaz",
+   "beklenen": "Kaçışlandı",
+   "gerceklesen": "Kaçışlandı",
+   "basarili": true
+  },
+  {
+   "ad": "Otomatik erişilebilirlik taraması (axe-core, WCAG 2.1 A ve AA, 9 ekran ve düzeltme paneli)",
+   "beklenen": "0 ihlal",
+   "gerceklesen": "0 ihlal",
+   "basarili": true
+  },
+  {
+   "ad": "Telefon genişliğinde (390 px) yatay taşma yok",
+   "beklenen": "Taşma yok",
+   "gerceklesen": "Taşma yok",
+   "basarili": true
+  },
+  {
+   "ad": "Sayfa hatası oluşmadı",
+   "beklenen": "0 hata",
+   "gerceklesen": "0 hata",
+   "basarili": true
+  }
+ ]
+}
