@@ -31,11 +31,14 @@ const PROJESIZ = ['panel', 'bilge', 'testler', 'hakkinda'];
 const SEKME = { hedef: 'hedefler', iddia: 'hedefler', yontem: 'yontemler', deney: 'yontemler', paket: 'paketler', cikti: 'paketler' };
 
 V.geriYukle();
-await V.ornekYukle();
+// Yavaş bağlantıda sayfa bekletilmez; sonuç sonradan gelirse BİLGE modu o zaman açılır (gecBilge).
+const hazirSonuc = V.ornekYukle();
+await Promise.race([hazirSonuc, new Promise((r) => setTimeout(r, 2500))]);
 const kayit = depo.oku();
 const s = {
   projeler: kayit.projeler, aktif: kayit.aktif, ekran: 'panel', sekme: 'temel', modul: 'literatur', secili: null, seciliBag: null, sadeceEksik: false, genis: false,
-  motor: V.bilgi && kayit.motor !== 'kural' ? 'bilge' : 'kural', bilge: { hazir: false, kaynak: null, aciklama: 'BİLGE durumu kontrol ediliyor' }, bilgeHata: '',
+  kuralSecildi: kayit.motor === 'kural-secildi', // yalnızca kullanıcının kendi seçimi kaydedilir
+  motor: V.bilgi && kayit.motor !== 'kural-secildi' ? 'bilge' : 'kural', bilge: { hazir: false, kaynak: null, aciklama: 'BİLGE durumu kontrol ediliyor' }, bilgeHata: '',
   isler: [], is: null, isSira: 0, duzeltAcik: false, belge: null, belgeMetni: '', belgeHata: '', yayinHata: null, acikKanit: null, kalici: depo.kalici,
   gomulu: typeof window.claude?.use === 'function', test: null, t4: null, silOnay: null, crossrefCalisiyor: false, crossrefIleti: null, analizHata: '',
   get proje() { return this.projeler.find((p) => p.id === this.aktif) ?? null; },
@@ -45,7 +48,7 @@ const s = {
 let zamanlayici, tazeZ, geri = [], ileri = [], anlik = '', sonAlan = '', sonZaman = 0;
 const goruntu = () => { const { analiz: _, ...p } = s.proje ?? {}; return JSON.stringify(p); };
 const gecmisSifirla = () => { geri = []; ileri = []; sonAlan = ''; anlik = s.proje ? goruntu() : ''; };
-function kaydet() { clearTimeout(zamanlayici); s.kalici = depo.yaz({ projeler: s.projeler, aktif: s.aktif, motor: s.motor }); const e = $('#kayit'); if (e) e.textContent = s.kalici ? 'Kaydedildi' : 'Kaydedilemedi'; }
+function kaydet() { clearTimeout(zamanlayici); s.kalici = depo.yaz({ projeler: s.projeler, aktif: s.aktif, motor: s.kuralSecildi ? 'kural-secildi' : 'bilge' }); const e = $('#kayit'); if (e) e.textContent = s.kalici ? 'Kaydedildi' : 'Kaydedilemedi'; }
 /** Her değişiklikten sonra çağrılır. alan verilirse aynı alandaki art arda yazımlar tek adım sayılır. */
 function degisti(alan = '') {
   const p = s.proje, t = Date.now();
@@ -176,7 +179,7 @@ const IS = {
   'hepsini-sil'() { if (s.silOnay !== 'hepsi') { s.silOnay = 'hepsi'; return ciz(); } s.projeler = []; s.aktif = null; s.silOnay = null; projeDegisti(); depo.sil(); hepsi(); bildir('Bütün projeler silindi.'); },
   geri() { zamandaGit(geri, ileri); }, ileri() { zamandaGit(ileri, geri); },
   'bildirim-geri'() { const f = geriAlIslevi; $('#bildirim').classList.remove('acik'); f?.(); },
-  async motor(v) { if (v === 'bilge' && !s.bilge.hazir) return; s.motor = v; if (s.proje?.analiz) await analizYap(); kaydet(); hepsi(); },
+  async motor(v) { if (v === 'bilge' && !s.bilge.hazir) return; s.motor = v; s.kuralSecildi = v === 'kural'; if (s.proje?.analiz) await analizYap(); kaydet(); hepsi(); },
   sekme(v) { s.sekme = v; ciz({ odak: `[data-is=sekme][data-v=${v}]` }); },
   modul(v) { s.modul = v; ciz({ odak: `[data-is=modul][data-v=${v}]` }); if (innerWidth < 900) $('.modul').scrollIntoView(); },
   async analiz() { await analizYap(); const once = s.isler[0] && s.proje.analiz.moduller.find((m) => m.ad === s.isler[0].modul); if (once) s.modul = once.id; git('analiz'); },
@@ -357,6 +360,11 @@ async function bilgeAc(f) {
 for (const t of ['dragover', 'drop']) document.addEventListener(t, (e) => { if (!e.target.closest?.('.birak')) return; e.preventDefault(); if (t === 'drop' && e.dataTransfer.files[0]) belgeAc(e.dataTransfer.files[0]); });
 
 async function bilgeYokla() { s.bilge = await MOTORLAR.bilge.durum(); if (!s.bilge.hazir && s.motor === 'bilge') { s.motor = 'kural'; if (s.proje?.analiz) await analizYap(); } }
+async function gecBilge() {
+  if (!V.bilgi || s.motor === 'bilge' || s.kuralSecildi) return;
+  await bilgeYokla(); s.motor = 'bilge'; if (s.proje?.analiz) await analizYap();
+  if (document.activeElement?.matches('input,textarea,select')) { yanCiz(); cubukCiz(); } else hepsi();
+}
 function yonlendir() { const e = location.hash.slice(1); s.ekran = EKRANLAR[e] ? e : 'panel'; s.silOnay = null; if (s.ekran !== 'harita') { s.secili = null; s.seciliBag = null; } hepsi({ basa: true }); }
 addEventListener('hashchange', yonlendir);
 let boyutZ; addEventListener('resize', () => { clearTimeout(boyutZ); boyutZ = setTimeout(() => { if (s.ekran === 'harita') haritaCiz(); }, 120); });
@@ -364,6 +372,7 @@ let boyutZ; addEventListener('resize', () => { clearTimeout(boyutZ); boyutZ = se
 // Paylaşılan bağlantı: ?proje=pusula, AR-GE Pusulası'nın kendi projesini analiz edilmiş olarak açar.
 if (new URLSearchParams(location.search).get('proje') === 'pusula') { pusulaAc(); await analizYap(); }
 gecmisSifirla(); tazele(); yonlendir();
+hazirSonuc.then(gecBilge);
 bilgeYokla().then(() => { if (['panel', 'bilge'].includes(gecerliEkran())) ciz(); else yanCiz(); });
 document.fonts?.ready.then(() => { if (s.ekran === 'harita') haritaCiz(); else if (s.ekran === 'panel') ciz(); });
 fetch('./testler/sonuclar/t4.json').then((y) => (y.ok ? y.json() : null)).then((v) => { s.t4 = v; if (v && ['testler', 'hakkinda'].includes(s.ekran)) ciz(); }).catch(() => {});

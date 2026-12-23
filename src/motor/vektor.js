@@ -26,8 +26,8 @@ export function geriYukle() { try { const v = JSON.parse(localStorage.getItem(AN
 export async function ornekYukle() {
   try {
     if (bilgi || localStorage.getItem(ANAHTAR) === 'null') return;
-    const y = await fetch(new URL('../../bilge/ornek-sonuc.json', import.meta.url), { signal: AbortSignal.timeout(5000) });
-    if (y.ok) yukle(await y.json(), { sakla: false }).ornek = true;
+    const y = await fetch(new URL('../../bilge/ornek-sonuc.json', import.meta.url), { signal: AbortSignal.timeout(60000) }), v = y.ok ? await y.json() : null;
+    if (v && !bilgi && localStorage.getItem(ANAHTAR) !== 'null') yukle(v, { sakla: false }).ornek = true;
   } catch { /* dosya yok ya da depolama kapalı */ }
 }
 export function temizle({ hazirKalsin = false } = {}) { depo.clear(); bilgi = null; try { hazirKalsin ? localStorage.removeItem(ANAHTAR) : localStorage.setItem(ANAHTAR, 'null'); } catch { /* depolama kapalı */ } }
