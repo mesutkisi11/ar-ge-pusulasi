@@ -87,11 +87,11 @@ export function haritaSvg(p, izl, { W = 980, secili = null, sadeceEksik = false,
   const kenar = (e) => `${etkilesimli && !e.bos ? `<path class="bag-alan" data-bagsec="${kacis(e.a)}|${kacis(e.b)}" d="${e.d}"><title>${kacis(`${izl.kod[e.a]} ile ${izl.kod[e.b]} bağlantısı`)}</title></path>` : ''}<path class="bag${e.bos ? ' bos' : ''}${soluk[e.a] || soluk[e.b] ? ' soluk' : vurgu ? ' vurgu' : ''}${seciliBag && seciliBag[0] === e.a && seciliBag[1] === e.b ? ' secili' : ''}" d="${e.d}"/>`;
   const kutu = (d) => {
     const sinif = `dugum${d.bos ? ' bos' : ''}${uyarili.has(d.id) ? ' bosta' : ''}${soluk[d.id] ? ' soluk' : ''}${secili === d.id ? ' secili' : ''}`;
-    const kod = d.bos ? '' : izl.kod[d.id], metin = d.bos ? d.metin : d.o.baslik || 'Başlıksız', sol = d.bos ? 11 : 38;
+    const kod = d.bos ? '' : izl.kod[d.id], metin = d.bos ? d.metin : d.o.baslik || 'Başlıksız', sol = d.bos ? 12 : 44;
     const l = sar(metin, d.w - sol - 8, 12.5, 3), y0 = d.y + YUK / 2 - ((l.length - 1) * 15) / 2 + 4.3;
     const ad = d.bos ? `Eksik ilişki: ${metin}` : `${kod} ${metin}, ${TURLER[d.tur].ad}${sorunlu.has(d.id) ? ' (sorun var)' : ''}`;
     return `<g class="${sinif}"${etkilesimli ? ` data-dugum="${kacis(d.bos ? d.sahip ?? '' : d.id)}" data-tur-ekle="${kacis(d.turBos ?? '')}" tabindex="0" role="button"` : ''}><title>${kacis(ad)}</title>`
-      + `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${YUK}" rx="3"/>${kod ? `<text aria-hidden="true" class="kod" x="${d.x + 11}" y="${d.y + YUK / 2 + 5}">${kod}</text>` : ''}`
+      + `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${YUK}" rx="4"/>${kod ? `<path class="kod-zemin" d="M${d.x + 35} ${d.y + 1}H${d.x + 4}q-3 0 -3 3v${YUK - 8}q0 3 3 3h31z"/><text aria-hidden="true" class="kod" text-anchor="middle" x="${d.x + 18}" y="${d.y + YUK / 2 + 5}">${kod}</text>` : ''}`
       + l.map((s, i) => `<text aria-hidden="true" x="${d.x + sol}" y="${y0 + i * 15}">${kacis(s)}</text>`).join('') + '</g>';
   };
   const satirlar = SIRA.map((t, r) => {

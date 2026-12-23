@@ -118,7 +118,11 @@ const hepsi = (o) => { ciz(o); duzeltCiz(); };
 function haritaCiz() { const a = $('#harita-alan'); if (!a) return; const sol = a.scrollLeft; a.innerHTML = haritaAlani(s, Math.max(620, a.clientWidth - 2)); a.scrollLeft = sol;
   // Az taşan harita kaydırma yerine küçültülerek sığdırılır.
   const g = $('svg', a), w = g.viewBox.baseVal.width; if (a.clientWidth > 600 && w > a.clientWidth && w < a.clientWidth * 1.2) { g.style.width = '100%'; g.style.height = 'auto'; } }
-function haritaYenile({ panelDe = true } = {}) { haritaCiz(); $('.harita-ozet').innerHTML = haritaOzeti(s.proje); if (panelDe) $('#detay').innerHTML = detay(s); }
+function haritaYenile({ panelDe = true } = {}) {
+  if (panelDe) $('#detay').innerHTML = detay(s); // önce panel: haritanın genişliği panelin açık olmasına bağlı
+  haritaCiz(); $('.harita-ozet').innerHTML = haritaOzeti(s.proje);
+  const a = $('#harita-alan'), d = panelDe && $('.dugum.secili', a)?.getBoundingClientRect(), k = a.getBoundingClientRect(); if (d && (d.right > k.right || d.left < k.left)) a.scrollLeft += d.left - k.left - 130;
+}
 /** Yapısal değişiklikten sonra açık ekranı yeniler. */
 function yenile(odak) {
   if (s.ekran === 'harita' && s.proje) { haritaYenile(); yanCiz(); cubukCiz(); duzeltCiz(); if (odak) $(odak)?.focus(); } else hepsi({ odak });
