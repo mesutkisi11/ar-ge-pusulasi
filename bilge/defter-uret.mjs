@@ -2,11 +2,14 @@
 import { writeFileSync } from 'node:fs';
 import { T5 } from '../testler/t5-veri.js';
 import { ornekProje } from '../src/veri/ornek-proje.js';
-import { isDosyasi } from '../src/motor/adaptor.js';
+import { pusulaProjesi } from '../src/veri/pusula-projesi.js';
+import { isMetinleri } from '../src/motor/adaptor.js';
 
 const md = (s) => ({ cell_type: 'markdown', metadata: {}, source: s.trim().split(/(?<=\n)/) });
 const kod = (s) => ({ cell_type: 'code', execution_count: null, metadata: {}, outputs: [], source: s.trim().split(/(?<=\n)/) });
-const is = { ...isDosyasi(ornekProje()), zaman: null };
+// Siteyle gelen iki projenin metinleri tek iş dosyasında birleşir.
+const hazir = [pusulaProjesi(), ornekProje()], metinler = hazir.map(isMetinleri);
+const is = { tur: 'bilge-is', surum: 1, proje: hazir.map((p) => p.ad).join(' + '), zaman: null, metinler: Object.fromEntries(['sorgu', 'belge', 'sts'].map((r) => [r, [...new Set(metinler.flatMap((m) => m[r]))]])) };
 const gom = (v) => `json.loads(r'''${JSON.stringify(v).replace(/'''/g, "\\u0027\\u0027\\u0027")}''')`;
 
 const hucreler = [
@@ -71,7 +74,7 @@ for i, x in enumerate(T5["sorular"]):
     print("BAŞARILI " if t5[-1]["basarili"] else "BAŞARISIZ", f"{puan[i, j]:.3f}", secilen.ljust(4), "beklenen", "/".join(beklenen).ljust(7), x["metin"])
 print(f"\\n{MODEL}: {sum(x['basarili'] for x in t5)}/{len(t5)} soruda ilk sıradaki pasaj doğru")
 `),
-  md(`## 3. Projenizi hesapla\n\nUygulamanın BİLGE ekranından indirdiğiniz \`bilge-is.json\` dosyasını seçin. Dosya seçmeden vazgeçerseniz hazır örnek proje hesaplanır. Dosyadaki başlıklar ve yayın metinleri bu Colab oturumuna yüklenir; gizli proje için kurum onayı alın.`),
+  md(`## 3. Projenizi hesapla\n\nUygulamanın BİLGE ekranından indirdiğiniz \`bilge-is.json\` dosyasını seçin. Dosya seçmeden vazgeçerseniz siteyle gelen iki proje (AR-GE Pusulası ve örnek proje) hesaplanır. Dosyadaki başlıklar ve yayın metinleri bu Colab oturumuna yüklenir; gizli proje için kurum onayı alın.`),
   kod(`
 IS = ${gom(is)}
 try:
