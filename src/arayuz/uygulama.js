@@ -29,6 +29,7 @@ const PROJESIZ = ['panel', 'bilge', 'testler', 'hakkinda'];
 const SEKME = { hedef: 'hedefler', iddia: 'hedefler', yontem: 'yontemler', deney: 'yontemler', paket: 'paketler', cikti: 'paketler' };
 
 V.geriYukle();
+await V.ornekYukle();
 const kayit = depo.oku();
 const s = {
   projeler: kayit.projeler, aktif: kayit.aktif, ekran: 'panel', sekme: 'temel', modul: 'literatur', secili: null, seciliBag: null, sadeceEksik: false, genis: false,

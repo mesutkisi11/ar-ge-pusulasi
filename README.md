@@ -54,7 +54,7 @@ Güncel sonuçlar: [belgeler/TEST-SONUCLARI.md](belgeler/TEST-SONUCLARI.md)
 | Crossref kayıt ve künye kontrolü | Çalışıyor, internet gerekir |
 | Rapor: yazdırma, PDF, HTML | Çalışıyor |
 | 2209-A ve 1001 kontrol listeleri | Çalışıyor; koşullar 23 Aralık 2026 tarihli |
-| BİLGE Embedding: anlamca kanıt arama ve bağlantı sıralama | Kod ve Colab defteri hazır; gerçek modelle henüz çalıştırılmadı |
+| BİLGE Embedding: anlamca kanıt arama ve bağlantı sıralama | Çalışıyor; Colab'da hesaplanan kayıtlı sonuçla. 15 soruluk küçük T5 kümesinde 12/15, sözcük eşleşmesi 3/15; genel başarım değildir. Canlı köprü denenmedi |
 | BİLGE dil modeliyle geri bildirim | Planlanan özellik |
 | Literatür tarama, özet karşılaştırma | Planlanan özellik |
 

@@ -1,20 +1,20 @@
 # Test sonuçları
 
-Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. BİLGE modeli bu testlerde çalıştırılmadı; model başarımı ölçülmedi. BİLGE dosyasıyla ilgili adımlar yapay vektörlerle yalnızca kodu sınar.
+Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. T5'in BİLGE sonucu Colab'da gerçek modelle bir kez ölçüldü. Küme 15 soruluktur, proje ekibi hazırladı ve sözcük aramasını bilerek zorlar; genel model başarımı değildir. T4'te dosya yükleme adımı yapay vektör kullanır ve yalnızca kodu sınar.
 
 | Test | Hedef | Sonuç |
 |---|---|---|
 | T1 Eksik alan tespiti | 5/5 doğru tespit | 5/5 başarılı |
 | T2 DOI biçim kontrolü | 5/5 doğru sınıflandırma | 5/5 başarılı |
 | T3 İzlenebilirlik haritası | 5/5 doğru ilişki ve eksik bağlantı tespiti | 5/5 başarılı |
-| T4 Kullanıcı iş akışı | Bütün adımlar | 31/31 başarılı |
+| T4 Kullanıcı iş akışı | Bütün adımlar | 32/32 başarılı |
 | T5 İddiaya doğru pasajı bulma, sözcük eşleşmesi | Karşılaştırma tabanı | 3/15 |
-| T5 İddiaya doğru pasajı bulma, BİLGE | Tabandan yüksek | Çalıştırılmadı |
+| T5 İddiaya doğru pasajı bulma, BİLGE | Tabandan yüksek | 12/15 |
 | Crossref canlı sorgu | 3 gerçek DOI | 3/3 kayıt bulundu |
 
 ## T1: Eksik alan tespiti
 
-Çalıştırma: 23 Aralık 2026 21:45, Node v22.24.0. Girdilerin tamamı `testler/senaryolar.js` içinde.
+Çalıştırma: 23 Aralık 2026 22:35, Node v24.13.1. Girdilerin tamamı `testler/senaryolar.js` içinde.
 
 | Girdi | Beklenen | Gerçekleşen | Durum | Hata |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. BİLGE model
 
 ## T2: DOI biçim kontrolü
 
-Çalıştırma: 23 Aralık 2026 21:45, Node v22.24.0. Girdilerin tamamı `testler/senaryolar.js` içinde.
+Çalıştırma: 23 Aralık 2026 22:35, Node v24.13.1. Girdilerin tamamı `testler/senaryolar.js` içinde.
 
 | Girdi | Beklenen | Gerçekleşen | Durum | Hata |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. BİLGE model
 
 ## T3: İzlenebilirlik haritası
 
-Çalıştırma: 23 Aralık 2026 21:45, Node v22.24.0. Girdilerin tamamı `testler/senaryolar.js` içinde.
+Çalıştırma: 23 Aralık 2026 22:35, Node v24.13.1. Girdilerin tamamı `testler/senaryolar.js` içinde.
 
 | Girdi | Beklenen | Gerçekleşen | Durum | Hata |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. BİLGE model
 
 ## T4: Kullanıcı iş akışı
 
-Çalıştırma: 23 Aralık 2026 21:46, Chrome 159.0.8154.112, Node v22.24.0. Dış ağ kapalı.
+Çalıştırma: 23 Aralık 2026 22:35, Chrome 159.0.8154.113, Node v24.13.1. Dış ağ kapalı.
 
 | Adım | Beklenen | Gerçekleşen | Durum |
 |---|---|---|---|
@@ -71,6 +71,7 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. BİLGE model
 | Crossref’e ulaşılamadığında açık bildirim | Crossref’e bağlanılamadı; doğrulanmış kayıt: 0 | Crossref’e bağlanılamadı; doğrulanmış kayıt: 0 | Başarılı |
 | Crossref yanıtının işlenmesi (kaydedilmiş gerçek yanıtla, canlı değil) | Crossref’te kayıtlı | Crossref’te kayıtlı | Başarılı |
 | Yayın metninde sözcük eşleşmesiyle kanıt bulma ve işaretleme | Sözcük eşleşmesi; doğru bölüm; 1 bölüm işaretli | Sözcük eşleşmesi; doğru bölüm; 1 bölüm işaretli | Başarılı |
+| Siteyle gelen BİLGE sonucu açılır (Colab’da gerçek modelle hesaplandı) | Hazır; 12 / 15 | Hazır; 12 / 15 | Başarılı |
 | BİLGE sonucu yokken mod seçilemez, model başarımı yazılmaz | Kapalı; Çalıştırılmadı | Kapalı; Çalıştırılmadı | Başarılı |
 | Colab defteri ve iş dosyası indirilir | AR-GE-Pusulasi-BILGE.ipynb; bilge-is.json | AR-GE-Pusulasi-BILGE.ipynb; bilge-is.json | Başarılı |
 | Başka modelin sonuç dosyası reddedilir | Reddedildi; Kapalı | Reddedildi; Kapalı | Başarılı |
@@ -85,6 +86,28 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. BİLGE model
 | Otomatik erişilebilirlik taraması (axe-core, WCAG 2.1 A ve AA, 9 ekran ve düzeltme paneli) | 0 ihlal | 0 ihlal | Başarılı |
 | Telefon genişliğinde (390 px) yatay taşma yok | Taşma yok | Taşma yok | Başarılı |
 | Sayfa hatası oluşmadı | 0 hata | 0 hata | Başarılı |
+
+## T5: BİLGE sonucu
+
+23 Aralık 2026 22:33. BILGEM-AI/Bilge-embedding-1B, sürüm 6bbb99d95649c27e6787f6fb1e54c2d059a3c41c. Tesla T4, torch.float32, torch 2.14.1+cu130.
+
+| Soru | Beklenen | Seçilen | Kosinüs | Durum |
+|---|---|---|---|---|
+| Serbest soğutma soğuk iklimlerde mekanik soğutma ihtiyacını azaltır | t1 | t1 | 0.483 | Doğru |
+| Bilişim yükü arttıkça soğutma ihtiyacı da artar | t2 | t2 | 0.519 | Doğru |
+| Enerji kullanım etkinliği (PUE) verimliliği gösteren bir ölçüttür | t3 | t10 | 0.289 | Yanlış |
+| Eksik iklim verileri simülasyondan önce giderilmelidir | t4 | t4 | 0.395 | Doğru |
+| Sayısal model ağdan bağımsız sonuç vermelidir | t5 | t5 | 0.479 | Doğru |
+| İnsanlarla yapılan araştırmada aydınlatılmış onam alınmalıdır | t6 | t6 | 0.528 | Doğru |
+| Suyla soğutma yüksek güç yoğunluğunda havadan üstündür | t7 | t7 | 0.533 | Doğru |
+| Veri merkezinde nem belirli bir aralıkta tutulmalıdır | t8 | t8 | 0.484 | Doğru |
+| Simülasyon gerçek ölçümlerle doğrulanmalıdır | t9 | t4 | 0.378 | Yanlış |
+| Veri merkezinin atık ısısı yeniden kullanılabilir | t10 veya e1 | t2 | 0.583 | Yanlış |
+| Atık ısı bölgesel ısıtma şebekesine verilebilir | e1 veya t10 | e1 | 0.614 | Doğru |
+| Sunucu giriş sıcaklığını yükseltmek soğutma grubunun çalışma süresini kısaltır | e2 | e2 | 0.538 | Doğru |
+| Yeniden analiz verisi saatlik hava sıcaklığı sağlar | e3 | e3 | 0.549 | Doğru |
+| Duyarlılık analizinde her seferinde tek değişken değiştirilir | e4 | e4 | 0.592 | Doğru |
+| Kod ve verinin açık olması çalışmanın yinelenmesini sağlar | e5 | e5 | 0.528 | Doğru |
 
 ## Crossref canlı sorgu
 
@@ -112,7 +135,7 @@ Bu dosya `npm run test:tablo` ile kayıtlı sonuçlardan üretilir. BİLGE model
 
 ## Test edilmeyenler ve öneriler
 
-- **BİLGE modeli:** Colab defterinin kodu, rastgele ağırlıklı küçük bir test modeliyle uçtan uca çalıştırıldı. Gerçek modelle ve Colab'ın kendisinde henüz denenmedi. İlk iş T5'i gerçek modelle ölçmek, sonra kümeyi alan uzmanlarıyla büyütmek olmalı.
+- **BİLGE modeli:** T5 yalnızca 15 soruyla ve bir kez ölçüldü. Kümeyi alan uzmanlarıyla büyütün. Canlı sunucu köprüsü gerçek modelle denenmedi.
 - **Kuralların bilimsel yararı:** Testler kuralların doğru çalıştığını gösterir, projeyi iyileştirdiğini göstermez. Gerçek öğrenciler ve danışmanlarla kullanıcı çalışması yapın.
 - **Tarayıcılar:** Yalnızca Chrome'da sınandı. Firefox ve Safari denenmedi.
 - **Ekran okuyucu:** Otomatik tarama yapıldı, gerçek ekran okuyucuyla denenmedi.

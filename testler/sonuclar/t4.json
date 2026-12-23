@@ -1,6 +1,6 @@
 {
- "zaman": "2026-12-23T18:46:08.288Z",
- "ortam": "Chrome 159.0.8154.112, Node v22.24.0",
+ "zaman": "2026-12-23T19:35:43.589Z",
+ "ortam": "Chrome 159.0.8154.113, Node v24.13.1",
  "adimlar": [
   {
    "ad": "Yeni proje oluşturma ve kalıcı kayıt",
@@ -102,6 +102,12 @@
    "ad": "Yayın metninde sözcük eşleşmesiyle kanıt bulma ve işaretleme",
    "beklenen": "Sözcük eşleşmesi; doğru bölüm; 1 bölüm işaretli",
    "gerceklesen": "Sözcük eşleşmesi; doğru bölüm; 1 bölüm işaretli",
+   "basarili": true
+  },
+  {
+   "ad": "Siteyle gelen BİLGE sonucu açılır (Colab’da gerçek modelle hesaplandı)",
+   "beklenen": "Hazır; 12 / 15",
+   "gerceklesen": "Hazır; 12 / 15",
    "basarili": true
   },
   {

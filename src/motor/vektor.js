@@ -22,7 +22,15 @@ export function yukle(v, { sakla = true } = {}) {
 }
 export function ekle(rol, metinler, b64) { metinler.forEach((m, i) => depo.set(anahtar(rol, m), coz(b64[i]))); }
 export function geriYukle() { try { const v = JSON.parse(localStorage.getItem(ANAHTAR)); if (v) yukle(v, { sakla: false }); } catch { /* kayıt yok ya da bozuk */ } return bilgi; }
-export function temizle() { depo.clear(); bilgi = null; try { localStorage.removeItem(ANAHTAR); } catch { /* depolama kapalı */ } }
+/** Kullanıcının kendi sonucu yoksa siteyle gelen örnek proje sonucunu açar. Kaldırıldıysa yeniden açmaz. */
+export async function ornekYukle() {
+  try {
+    if (bilgi || localStorage.getItem(ANAHTAR) === 'null') return;
+    const y = await fetch(new URL('../../bilge/ornek-sonuc.json', import.meta.url), { signal: AbortSignal.timeout(5000) });
+    if (y.ok) yukle(await y.json(), { sakla: false }).ornek = true;
+  } catch { /* dosya yok ya da depolama kapalı */ }
+}
+export function temizle() { depo.clear(); bilgi = null; try { localStorage.setItem(ANAHTAR, 'null'); } catch { /* depolama kapalı */ } }
 export const varMi = (rol, metin) => depo.has(anahtar(rol, metin));
 
 /** Kosinüs benzerliği; vektörlerden biri yoksa null döner, tahmin üretmez. */
