@@ -6,8 +6,9 @@ import { izlenebilirlik } from '../../cekirdek/izlenebilirlik.js';
 import { ogeYakinligi } from '../../motor/adaptor.js';
 
 export const MODUL_DURUM = { eksik: 'Eksik var', uyari: 'Gözden geçir', bekliyor: 'Tamamlanmadı', tamam: 'Eksik bulunmadı' };
+export const iddiaYakinliklari = (p) => ogeleri(p, 'iddia').map((o) => ({ o, k: ogeleri(p, 'kaynak').map((x) => ({ x, puan: ogeYakinligi(o, x) })).filter((a) => a.puan != null).sort((a, b) => b.puan - a.puan) })).filter((a) => a.k.length);
 function oneriler(p, kod) {
-  const l = ogeleri(p, 'iddia').map((o) => ({ o, k: ogeleri(p, 'kaynak').map((x) => ({ x, puan: ogeYakinligi(o, x) })).filter((a) => a.puan != null).sort((a, b) => b.puan - a.puan) })).filter((a) => a.k.length);
+  const l = iddiaYakinliklari(p);
   return h`<h3>BİLGE: iddia ve kaynak başlığı yakınlığı</h3><p class="yardim">Sıralama başlıkların anlamına göredir; kaynağın iddiayı desteklediğini göstermez.</p>${l.length ? h`<div class="kaydir"><table><thead><tr><th>İddia</th><th>En yakın kaynaklar</th></tr></thead><tbody>${l.map(({ o, k }) => h`<tr><td><b>${kod[o.id]}</b> ${o.baslik}</td><td>${k.slice(0, 2).map((a) => h`<p><b>${kod[a.x.id]}</b> ${a.puan.toFixed(2)}${bagliMi(p, o.id, a.x.id) ? ', bağlı' : ''}</p>`)}</td></tr>`)}</tbody></table></div>` : h`<p>Bu projenin metinleri BİLGE ile henüz hesaplanmadı.</p>`}`;
 }
 

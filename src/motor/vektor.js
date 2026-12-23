@@ -30,7 +30,7 @@ export async function ornekYukle() {
     if (y.ok) yukle(await y.json(), { sakla: false }).ornek = true;
   } catch { /* dosya yok ya da depolama kapalı */ }
 }
-export function temizle() { depo.clear(); bilgi = null; try { localStorage.setItem(ANAHTAR, 'null'); } catch { /* depolama kapalı */ } }
+export function temizle({ hazirKalsin = false } = {}) { depo.clear(); bilgi = null; try { hazirKalsin ? localStorage.removeItem(ANAHTAR) : localStorage.setItem(ANAHTAR, 'null'); } catch { /* depolama kapalı */ } }
 export const varMi = (rol, metin) => depo.has(anahtar(rol, metin));
 
 /** Kosinüs benzerliği; vektörlerden biri yoksa null döner, tahmin üretmez. */

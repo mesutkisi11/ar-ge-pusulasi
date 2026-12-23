@@ -22,10 +22,11 @@ import { harita, haritaAlani, haritaOzeti, detay } from './ekranlar/harita-ekran
 import { kaynaklar, doiDurumu } from './ekranlar/kaynaklar.js';
 import { rapor, raporGovdesi } from './ekranlar/rapor.js';
 import { bilge } from './ekranlar/bilge.js';
-import { testler, hakkinda } from './ekranlar/testler.js';
+import { testler } from './ekranlar/testler.js';
+import { hakkinda } from './ekranlar/hakkinda.js';
 
 const $ = (s, k = document) => k.querySelector(s);
-const EKRANLAR = { panel: ['Genel bakış', panel], proje: ['Proje bilgileri', proje], kaynaklar: ['Kaynaklar', kaynaklar], harita: ['İzlenebilirlik haritası', harita], analiz: ['Analiz', analiz], rapor: ['Rapor', rapor], bilge: ['BİLGE', bilge], testler: ['Test sonuçları', testler], hakkinda: ['Hakkında', hakkinda] };
+const EKRANLAR = { panel: ['Genel bakış', panel], proje: ['Proje bilgileri', proje], kaynaklar: ['Kaynaklar', kaynaklar], harita: ['İzlenebilirlik haritası', harita], analiz: ['Analiz', analiz], rapor: ['Rapor', rapor], bilge: ['BİLGE', bilge], testler: ['Test sonuçları', testler], hakkinda: ['Proje hakkında', hakkinda] };
 const PROJESIZ = ['panel', 'bilge', 'testler', 'hakkinda'];
 const SEKME = { hedef: 'hedefler', iddia: 'hedefler', yontem: 'yontemler', deney: 'yontemler', paket: 'paketler', cikti: 'paketler' };
 
@@ -230,6 +231,7 @@ const IS = {
   'yayin-sil'(v) { const k = M.ogeBul(s.proje, v); k.pasajlar = []; k.kanitlar = []; s.acikKanit = v; degisti(); hepsi(); geriAlinabilir('Yayın metni kaldırıldı.'); },
   async 'defter-indir'() { const y = await fetch(new URL('../../bilge/defter.json', import.meta.url)); indir('AR-GE-Pusulasi-BILGE.ipynb', await y.text(), 'application/x-ipynb+json'); },
   'is-indir'() { indir('bilge-is.json', JSON.stringify(isDosyasi(s.proje)), 'application/json'); },
+  async 'bilge-hazir'() { V.temizle({ hazirKalsin: true }); await V.ornekYukle(); await bilgeYokla(); await IS.motor('bilge'); bildir(V.bilgi ? 'Hazır BİLGE sonucu geri yüklendi.' : 'Hazır sonuç yüklenemedi. Bağlantınızı kontrol edin.'); },
   async 'bilge-temizle'() { V.temizle(); await bilgeYokla(); hepsi(); bildir('BİLGE sonucu kaldırıldı.'); },
   'json-indir'() { const { analiz: _, ...p } = s.proje; indir(dosyaAdi(p, 'json'), JSON.stringify(p, null, 2), 'application/json'); },
   yazdir() { print(); },
@@ -360,4 +362,4 @@ if (new URLSearchParams(location.search).get('proje') === 'pusula') { pusulaAc()
 gecmisSifirla(); tazele(); yonlendir();
 bilgeYokla().then(() => { if (['panel', 'bilge'].includes(gecerliEkran())) ciz(); else yanCiz(); });
 document.fonts?.ready.then(() => { if (s.ekran === 'harita') haritaCiz(); else if (s.ekran === 'panel') ciz(); });
-fetch('./testler/sonuclar/t4.json').then((y) => (y.ok ? y.json() : null)).then((v) => { s.t4 = v; if (v && s.ekran === 'testler') ciz(); }).catch(() => {});
+fetch('./testler/sonuclar/t4.json').then((y) => (y.ok ? y.json() : null)).then((v) => { s.t4 = v; if (v && ['testler', 'hakkinda'].includes(s.ekran)) ciz(); }).catch(() => {});

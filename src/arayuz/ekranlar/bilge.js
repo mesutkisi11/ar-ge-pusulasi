@@ -1,4 +1,4 @@
-import { h, durum } from '../yardimci.js';
+import { h, durum, bilgeKunyesi } from '../yardimci.js';
 import { tarih } from '../../cekirdek/metin.js';
 import { sozcukPuanla } from '../../cekirdek/arama.js';
 import { T5, t5Hesapla } from '../../../testler/t5-veri.js';
@@ -15,12 +15,13 @@ export function t5Tablosu() {
 
 export function bilge(s) {
   const b = s.bilge, p = s.proje, kalan = p ? eksikVektor(p).length : 0;
-  return h`<header class="ekran-bas"><div><h1>BİLGE</h1><p>TÜBİTAK BİLGEM’in Türkçe modeli Bilge-embedding-1B, metinlerin anlamca yakınlığını hesaplar. Metin yazmaz.</p></div></header>
+  return h`<header class="ekran-bas"><div><h1>BİLGE</h1><p>TÜBİTAK BİLGEM’in Türkçe modeli Bilge-embedding-1B, metinlerin anlamca yakınlığını hesaplar. Metin yazmaz.</p></div>${bilgeKunyesi()}</header>
   <section class="motor-sec" role="radiogroup" aria-label="Çalışma modu">
     <button role="radio" aria-checked="${String(s.motor === 'kural')}" data-is="motor" data-v="kural"><b>Temel MVP</b><span>Kural tabanlı, yerel analiz. Yapay zekâ kullanmaz.</span>${durum('tamam', s.motor === 'kural' ? 'Çalışıyor' : 'Hazır')}</button>
     <button role="radio" aria-checked="${String(s.motor === 'bilge')}" data-is="motor" data-v="bilge" ${b.hazir ? '' : h`disabled`}><b>BİLGE modu</b><span>${b.kaynak === 'canli' ? 'Canlı model sunucusu bağlı.' : b.kaynak === 'kayitli' ? `Kayıtlı sonuç: ${tarih(b.zaman)}. Model şu anda çalışmıyor.` : 'Açmak için aşağıdaki üç adımı tamamlayın.'}</span>${b.hazir ? durum('tamam', s.motor === 'bilge' ? 'Çalışıyor' : 'Hazır') : durum('bekliyor', 'Kapalı')}</button></section>
   ${V.bilgi ? h`<section class="b-sonuc"><h2>Yüklü BİLGE sonucu</h2>${V.bilgi.ornek ? h`<p>Bu sonuç siteyle birlikte gelir ve örnek proje ile AR-GE Pusulası projesi için Colab’da hesaplandı. Kendi projeniz için aşağıdaki adımları izleyin.</p>` : ''}<dl><div><dt>Model</dt><dd>${V.bilgi.model}</dd></div><div><dt>Sürüm</dt><dd>${V.bilgi.surum || 'Belirtilmemiş'}</dd></div><div><dt>Çalıştığı ortam</dt><dd>${V.bilgi.ortam}</dd></div><div><dt>Tarih</dt><dd>${tarih(V.bilgi.zaman)}</dd></div><div><dt>Metin sayısı</dt><dd>${V.bilgi.adet}</dd></div></dl>
-    ${p ? h`<p>${kalan ? h`Bu projede ${kalan} metin henüz hesaplanmadı. O öğelerde BİLGE yakınlığı gösterilmez; iş dosyasını yeniden indirip hesaplatın.` : 'Bu projedeki bütün metinler hesaplanmış.'}</p>` : ''}<p>Bilge ile geliştirilmiştir. <a href="https://www.bilge.gov.tr/license" target="_blank" rel="noopener noreferrer">Lisans</a></p><button class="baglanti sil" data-is="bilge-temizle">BİLGE sonucunu kaldır</button></section>` : ''}
+    ${p ? h`<p>${kalan ? h`Bu projede ${kalan} metin henüz hesaplanmadı. O öğelerde BİLGE yakınlığı gösterilmez; iş dosyasını yeniden indirip hesaplatın.` : 'Bu projedeki bütün metinler hesaplanmış.'}</p>` : ''}<button class="baglanti sil" data-is="bilge-temizle">BİLGE sonucunu kaldır</button></section>` : ''}
+  ${V.bilgi?.ornek ? '' : h`<section class="motor"><div><h2>Siteyle gelen hazır sonuç</h2><p>Örnek proje ile AR-GE Pusulası projesinin kayıtlı BİLGE sonucu.${V.bilgi ? ' Yüklü sonucun yerini alır.' : ''}</p></div><button data-is="bilge-hazir">Hazır sonucu geri yükle</button></section>`}
   <section><h2>${V.bilgi ? 'Sonucu yenileme' : 'Bilgisayarınıza model indirmeden çalıştırma'}</h2><p>Model, Google Colab’ın ekran kartında çalışır. Sonuç dosyası bu tarayıcıda saklanır ve sunumda internet olmadan da kullanılır.</p>
     <ol class="adimlar"><li><h3>Dosyaları indirin</h3><p>Defter ikinci adımda doğrudan açılır; indirmek isteğe bağlıdır. İş dosyası projenizdeki başlıkları ve eklediğiniz yayın metinlerini içerir.</p><div class="dizi"><button data-is="defter-indir">Colab defterini indir</button><button data-is="is-indir" ${p ? '' : h`disabled`}>İş dosyasını indir</button></div></li>
     <li><h3>Colab’da çalıştırın</h3><p><a href="https://colab.research.google.com/github/mesutkisi11/ar-ge-pusulasi/blob/main/bilge/BILGE_Colab.ipynb" target="_blank" rel="noopener noreferrer">Defteri Colab’da açın</a> ve içindeki dört hazırlık adımını izleyin. Hugging Face hesabı ve lisans onayı gerekir. Erişim anahtarınızı yalnızca Colab’ın Secrets bölümüne girin.</p></li>
